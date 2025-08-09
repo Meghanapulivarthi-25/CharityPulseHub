@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NGO Donation Platform - Home</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Progress bar styles */
+    .progress-container {
+      background-color: #444;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 20px;
+      margin: 15px 0;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: #ff4d2d;
+      border-radius: 8px 0 0 8px;
+      transition: width 0.5s ease-in-out;
+    }
+
+    /* Optional: Style the "Raised: $X of $Y" text */
+    .progress-text {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-container">
+    <a href="index.html" class="logo">❤️ Charity</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="donate.html">Donate</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="donate.html" class="donate-btn">Donate Now</a>
+  </div>
+</nav>
+
+<!-- Cause 1 Section -->
+<section class="cause-section cause-1">
+  <div class="content">
+    <h2>Clean Water Project</h2>
+    <p>Providing safe drinking water to rural communities.</p>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="progress-bar-1"></div>
+    </div>
+    <p class="progress-text">Raised: $<span id="donated-1">0</span> of $<span id="goal-1">0</span></p>
+
+    <button onclick="location.href='donate.html?cause=1'">Donate to this Cause</button>
+  </div>
+</section>
+
+<!-- Cause 2 Section -->
+<section class="cause-section cause-2">
+  <div class="content">
+    <h2>Education for All</h2>
+    <p>Supporting education for underprivileged children.</p>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="progress-bar-2"></div>
+    </div>
+    <p class="progress-text">Raised: $<span id="donated-2">0</span> of $<span id="goal-2">0</span></p>
+
+    <button onclick="location.href='donate.html?cause=2'">Donate to this Cause</button>
+  </div>
+</section>
+
+<!-- Cause 3 Section -->
+<section class="cause-section cause-3">
+  <div class="content">
+    <h2>Healthcare Access</h2>
+    <p>Medical camps and essential medicines for remote areas.</p>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="progress-bar-3"></div>
+    </div>
+    <p class="progress-text">Raised: $<span id="donated-3">0</span> of $<span id="goal-3">0</span></p>
+
+    <button onclick="location.href='donate.html?cause=3'">Donate to this Cause</button>
+  </div>
+</section>
+
+<script>
+  // Example data — replace with real data or API call
+  const causes = {
+    1: { goal: 5000, donated: 3200 },
+    2: { goal: 8000, donated: 4500 },
+    3: { goal: 6000, donated: 3000 }
+  };
+
+  function updateProgress() {
+    for (const id in causes) {
+      const cause = causes[id];
+      const percent = Math.min(100, (cause.donated / cause.goal) * 100).toFixed(1);
+
+      // Update progress bar width
+      const progressBar = document.getElementById(`progress-bar-${id}`);
+      if (progressBar) progressBar.style.width = percent + '%';
+
+      // Update text values
+      const donatedSpan = document.getElementById(`donated-${id}`);
+      if (donatedSpan) donatedSpan.textContent = cause.donated.toLocaleString();
+
+      const goalSpan = document.getElementById(`goal-${id}`);
+      if (goalSpan) goalSpan.textContent = cause.goal.toLocaleString();
+    }
+  }
+
+  window.onload = updateProgress;
+</script>
+
+</body>
+</html>
